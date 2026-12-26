@@ -8,12 +8,14 @@
 #include <behaviors/hires_dial.dtsi>
 #endif
 
-#define L_SYM 1
-#define L_NAV 2
-#define L_SCRL 3
-#define L_NUM 4
-#define L_SYS 5
-#define L_WM 6
+#define L_MAC 1
+#define L_SYM 2
+#define L_NAV 3
+#define L_NAV_MAC 4
+#define L_SCRL 5
+#define L_NUM 6
+#define L_SYS 7
+#define L_WM 8
 
 #define POS_LEFT 0 1 2 3 4 10 11 12 13 14 20 21 22 23 24 25 32 33 34 35
 #define POS_RIGHT 5 6 7 8 9 15 16 17 18 19 26 27 28 29 30 31 40 41 42 43
@@ -42,6 +44,12 @@
 / {
     chosen {
         zmk,physical-layout = &physical_layout_s;
+    };
+
+    ble_profile_layer {
+        compatible = "naok,ble-profile-layer";
+        ble-profiles = <3 4>;
+        layer = <L_MAC>;
     };
 
     behaviors {
@@ -142,6 +150,17 @@
             >;
         };
 
+        layer_mac {
+            display-name = "Mac";
+            bindings = <
+&trans          &trans  &trans                  &trans  &trans                               &trans  &trans  &trans  &trans  &trans
+&trans          &trans  &trans                  &trans  &trans                               &trans  &trans  &trans  &trans  &trans
+&trans          &trans  &trans                  &trans  &trans               &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&mo_wm_kp LALT  &trans  &mo_wm_kp_tap LALT DOT  &trans  &lt L_NAV_MAC SPACE  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+OPTIONAL_KEYS_TRANS
+            >;
+        };
+
         layer_sym {
             display-name = "Symbol";
             bindings = <
@@ -160,6 +179,17 @@ OPTIONAL_KEYS_TRANS
 &hml LGUI LC(A)      &hml LALT LC(S)      &hml LSHFT LC(MINUS)     &hml LCTRL LC(F)     &none                              &kp LEFT   &kp DOWN      &kp UP         &kp RIGHT      &none
 &kp LC(Z)            &kp LS(DEL)          &kp LC(INS)              &kp LS(INS)          &kp LG(V)  &trans          &trans  &none      &kp LA(LEFT)  &kp LC(PG_UP)  &kp LC(PG_DN)  &kp LA(RIGHT)
 &none                &none                &none                    &none                &none      &none           &none   &none      &trans        &trans         &trans         &none
+OPTIONAL_KEYS_TRANS
+            >;
+        };
+
+        layer_nav_mac {
+            display-name = "Nav Mac";
+            bindings = <
+&kp LG(Q)            &kp LG(W)            &kp LG(EQUAL)            &kp LS(LG(R))        &kp LG(T)                          &kp LS(LG(Z))  &kp LG(N1)    &kp LG(N2)        &kp LG(N3)        &kp LG(N4)
+&hml LGUI LG(A)      &hml LALT LG(S)      &hml LSHFT LG(MINUS)     &hml LCTRL LG(F)     &none                              &kp LEFT       &kp DOWN      &kp UP            &kp RIGHT         &none
+&kp LG(Z)            &kp LG(X)            &kp LG(C)                &kp LG(V)            &kp LA(V)  &trans          &trans  &none          &kp LG(LBKT)  &kp LS(LG(LBKT))  &kp LS(LG(RBKT))  &kp LG(RBKT)
+&none                &none                &none                    &none                &none      &none           &none   &none          &trans        &trans            &trans            &none
 OPTIONAL_KEYS_TRANS
             >;
         };
