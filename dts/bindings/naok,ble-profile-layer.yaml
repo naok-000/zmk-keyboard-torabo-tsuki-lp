@@ -1,0 +1,11 @@
+description: Keeps a layer active while one of the BLE profiles is selected
+
+compatible: "naok,ble-profile-layer"
+
+properties:
+  ble-profiles:
+    type: array
+    required: true
+  layer:
+    type: int
+    required: true
