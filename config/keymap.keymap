@@ -37,7 +37,15 @@
 &pointing_listener {
     scroll {
         layers = <L_SCRL>;
-        input-processors = <&zip_x_scaler 0 1>, <&zip_xy_to_scroll_mapper>, <&zip_scroll_scaler 2 3>;
+        process-next;
+        input-processors = <&zip_x_scaler 0 1>, <&zip_xy_to_scroll_mapper>, <&zip_scroll_scaler 4 9>;
+    };
+
+    // macOSはHIDのResolution Multiplierに対応せず、1/16ノッチ単位の値を1ノッチと数える
+    mac_scroll {
+        layers = <L_MAC>;
+        process-next;
+        input-processors = <&zip_scroll_scaler 1 16>;
     };
 };
 
