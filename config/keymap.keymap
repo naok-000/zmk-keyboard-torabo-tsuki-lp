@@ -22,7 +22,7 @@
 // 4方向スイッチやダイヤルを付けた時に増えるキーの分。付けていない時は使われない
 #define OPTIONAL_KEYS_TRANS &trans &trans &trans &trans &trans
 
-#define HRM_TAPPING_TERM_MS 200
+#define HRM_TAPPING_TERM_MS 280
 
 &lt {
     flavor = "balanced";
